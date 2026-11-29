@@ -1,0 +1,8 @@
+# Exercise 1 - Read and print raw rows
+import csv
+
+with open("data/sales.csv", "r") as file:
+    reader = csv.reader(file)
+
+    for row in reader:
+        print(row) 

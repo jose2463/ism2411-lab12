@@ -2,4 +2,4 @@
 
 **Name:** Jose Fernandez
 
-data/sales.csv
+python data/sales.csv

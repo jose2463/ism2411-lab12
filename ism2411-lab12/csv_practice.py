@@ -114,25 +114,52 @@
 # Exercise 7 - Sales Summary
 
 
+# import csv
+
+# with open("data/sales.csv", "r") as file:
+#     reader = csv.DictReader(file)
+
+#     summary = {}
+
+#     for row in reader:
+#         product = row["product"]
+#         price = float(row["price"])
+#         quantity = int(row["quantity"])
+
+#         revenue = price * quantity
+
+#         if product in summary:
+#             summary[product] += revenue
+#         else:
+#             summary[product] = revenue
+
+#     for product in sorted(summary):
+#         print(f"{product}: ${summary[product]:.2f}")
+
+# Exercise 8 - Append mode log
+
+
 import csv
+from datetime import datetime
+
+total_revenue = 0
 
 with open("data/sales.csv", "r") as file:
     reader = csv.DictReader(file)
 
-    summary = {}
-
     for row in reader:
-        product = row["product"]
         price = float(row["price"])
         quantity = int(row["quantity"])
 
         revenue = price * quantity
+        total_revenue += revenue
 
-        if product in summary:
-            summary[product] += revenue
-        else:
-            summary[product] = revenue
+timestamp = datetime.now()
 
-    for product in sorted(summary):
-        print(f"{product}: ${summary[product]:.2f}")
+with open("data/run_log.txt", "a") as log_file:
+    log_file.write(
+        f"{timestamp} - Total revenue: ${total_revenue:.2f}\n"
+    )
 
+print(f"Total revenue: ${total_revenue:.2f}")
+print("Revenue saved to run_log.txt")
